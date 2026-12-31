@@ -1,0 +1,58 @@
+/* DepthProbe, SonarProbe, FitterCut. 바탕은 style.css, 여기에는 앱마다 다른 색과 설명 그림만 */
+.depthprobe { --brand: linear-gradient(100deg, #1e6bff, #7f51ff); --hot: #6a4dff; --a: 30, 107, 255; --b: 127, 81, 255; --c: 255, 145, 96; }
+/* SonarProbe는 앱의 빛과 같은 색: 가까우면 주황과 장미, 멀면 파랑 */
+.sonarprobe { --brand: linear-gradient(100deg, #2f6fe0, #c62a63); --hot: #c62a63; --a: 61, 140, 255; --b: 255, 77, 117; --c: 255, 133, 51; }
+.fittercut { --brand: linear-gradient(100deg, #c9400f, #7a2fd6); --hot: #c9400f; --a: 255, 203, 61; --b: 255, 112, 50; --c: 122, 47, 214; }
+.ap { --accent: var(--hot); }
+@media (prefers-color-scheme: dark) { .ap { --accent: var(--text); } .depthprobe { --hot: #9a86ff; } .sonarprobe { --hot: #ff7090; } .fittercut { --hot: #ff8a4f; } }
+.ap .aurora { background:
+  radial-gradient(52% 46% at 18% 12%, rgba(var(--a), .38), rgba(var(--a), 0) 100%),
+  radial-gradient(50% 50% at 86% 20%, rgba(var(--b), .34), rgba(var(--b), 0) 100%),
+  radial-gradient(60% 44% at 62% 66%, rgba(var(--c), .3), rgba(var(--c), 0) 100%); }
+.ap .hero { padding-bottom: 72px; } .ap .hero:has(.trio) { padding-bottom: 0; } .ap .under { margin-top: clamp(56px, 8vw, 96px); }
+.ap .hero .mark { box-shadow: 0 22px 60px rgba(var(--b), .4); }
+.ap .btn { box-shadow: 0 12px 34px rgba(var(--b), .26); }
+.ap .own { padding-bottom: 0; }
+.ap .know { margin-top: clamp(72px, 9vw, 110px); }
+.ap .price + .wrap .know, .ap .price ~ .wrap .know { margin-top: 28px; }
+
+.demo { position: relative; border-radius: 36px; overflow: hidden; background: var(--card); box-shadow: var(--shade); padding-bottom: 26px; }
+.demo canvas, .demo .run { display: block; width: 100%; height: clamp(320px, 46vw, 540px); }
+.demo canvas { touch-action: pan-y; }
+#room { background: #101018; color: #f4f4f6; --dim: #a9a9b6; --track: #3a3a48; } #room canvas { cursor: grab; } #room canvas:active { cursor: grabbing; }
+#room .read > span { max-width: 9em; }
+.demo.dark { background: #060607; color: #f7f7f8; --dim: #a3a3aa; --track: #35353b; }
+.demo .read { position: absolute; left: clamp(22px, 4vw, 44px); top: clamp(20px, 3.4vw, 38px); pointer-events: none; }
+.demo .read b { display: block; font-size: clamp(40px, 7vw, 76px); font-weight: 700; letter-spacing: -.034em; line-height: 1.02; font-variant-numeric: tabular-nums; }
+.demo .read > span { display: block; margin-top: 6px; font-size: clamp(15px, 1.7vw, 18px); color: var(--dim); }
+.range { display: grid; grid-template-columns: 148px 1fr; align-items: center; gap: 18px; padding: 0 clamp(22px, 4vw, 44px); font-size: 16px; font-weight: 500; }
+.range i { font-style: normal; color: var(--dim); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.range input { -webkit-appearance: none; appearance: none; width: 100%; height: 48px; margin: 0; background: none; cursor: grab; touch-action: pan-y; }
+.range input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+.range input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+.range input::-webkit-slider-thumb { -webkit-appearance: none; width: 34px; height: 34px; margin-top: -14px; border-radius: 50%; border: 0; background: var(--brand); box-shadow: 0 4px 14px rgba(var(--b), .45), inset 0 0 0 4px #fff; }
+.range input::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 4px solid #fff; background: var(--brand); }
+.range input:active { cursor: grabbing; }
+.note { margin: 18px auto 0; text-align: center; font-size: 15px; color: var(--dim); max-width: 44em; }
+
+.trip { grid-template-columns: repeat(3, 1fr); margin-top: 44px; }
+.trip .card { padding: 14px 14px 34px; } .trip .card h3, .trip .card p { padding: 0 18px; }
+.trip .card h3 { margin-top: 24px; font-size: 23px; } .trip .card p { margin-top: 10px; }
+.art { border-radius: 24px; background: linear-gradient(150deg, rgba(var(--a), .16), rgba(var(--b), .15) 55%, rgba(var(--c), .2)); } .art svg { width: 100%; height: auto; }
+.art path, .art circle, .art rect { fill: none; }
+.art .face { fill: rgba(var(--a), .3); stroke: var(--text); stroke-opacity: .3; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.art .side { fill: rgba(var(--b), .16); stroke: var(--text); stroke-opacity: .26; stroke-width: 2; stroke-linejoin: round; } .art .side.two { fill: rgba(var(--c), .22); }
+.art .hot { stroke: var(--hot); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; } .art .thin { stroke-width: 4; } .art .dash { stroke-dasharray: 1 11; }
+.art .dot, .art .cam { fill: var(--hot); } .art .cam { stroke: var(--hot); stroke-width: 4; stroke-linejoin: round; }
+.art .phone-i { fill: var(--card); stroke: var(--text); stroke-width: 4; }
+.art .bits rect, .art .bar-i { fill: var(--text); fill-opacity: .18; } .art .bits rect:nth-child(3n+1), .art .bar-i { fill: var(--hot); fill-opacity: .75; }
+.art .moon { fill: rgba(var(--b), .55); } .art .hide { fill: var(--card); fill-opacity: .92; }
+.art .arc { stroke: var(--text); stroke-opacity: .22; stroke-width: 4; stroke-linecap: round; } .art .near { stroke: #ff6a3c; stroke-opacity: 1; stroke-width: 7; } .art .far { stroke: #3d8cff; stroke-opacity: 1; stroke-width: 7; }
+.art .tube { stroke: #8f929e; stroke-width: 24; stroke-linejoin: round; } .art .tube-in { stroke: #dcdde4; stroke-width: 17; stroke-linejoin: round; }
+
+@media (max-width: 900px) { .trip { grid-template-columns: 1fr; } .art svg { max-height: 230px; } }
+@media (max-width: 620px) {
+  .demo { border-radius: 28px; } .demo canvas { height: 420px; } .demo .run { height: 330px; margin-top: 76px; }
+  .range { grid-template-columns: 1fr; gap: 0; } .range + .range { margin-top: 6px; }
+}
+@media (max-width: 360px) { .ap .bar { gap: 0; padding-left: 12px; padding-right: 6px; } .ap .bar .nav { padding-left: 4px; padding-right: 4px; } }
