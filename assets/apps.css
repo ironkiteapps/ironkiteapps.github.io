@@ -44,6 +44,7 @@
 .trip .card { padding: 14px 14px 34px; } .trip .card h3, .trip .card p { padding: 0 18px; }
 .trip .card h3 { margin-top: 24px; font-size: 23px; } .trip .card p { margin-top: 10px; }
 .art { border-radius: 24px; background: linear-gradient(150deg, rgba(var(--a), .16), rgba(var(--b), .15) 55%, rgba(var(--c), .2)); } .art svg { width: 100%; height: auto; }
+.art .film { display: block; width: 100%; height: auto; border-radius: inherit; background: #000; }
 .art path, .art circle, .art rect { fill: none; }
 .art .face { fill: rgba(var(--a), .3); stroke: var(--text); stroke-opacity: .3; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .art .side { fill: rgba(var(--b), .16); stroke: var(--text); stroke-opacity: .26; stroke-width: 2; stroke-linejoin: round; } .art .side.two { fill: rgba(var(--c), .22); }

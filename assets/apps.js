@@ -21,6 +21,12 @@
     }, { threshold: .4 }).observe(box);
   };
 
+  // 짧은 장면: 보이는 동안만 돈다. 동작 줄이기에서는 멈춘 그림
+  for (const film of document.querySelectorAll('.film')) if (!calm) {
+    film.muted = true;
+    new IntersectionObserver(es => { if (es[0].isIntersecting) film.play().catch(() => {}); else film.pause(); }, { threshold: .2 }).observe(film);
+  }
+
   // ── DepthProbe: 점으로 된 방. x 오른쪽, y 위, z 앞(미터) ──
   const room = $('#room');
   if (room) {
