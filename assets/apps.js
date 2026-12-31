@@ -1,7 +1,6 @@
 // 앱 소개 페이지의 설명 그림: 채워지는 방, 메아리, 배관
 (() => {
   const $ = (s, e = document) => e.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const ko = () => document.documentElement.dataset.lang === 'ko';
   // 화면에 보이는 동안만 그린다
   const run = (box, draw) => {
     let on = false, raf;
@@ -105,7 +104,7 @@
   const echo = $('#echo');
   if (echo) {
     const canvas = $('canvas', echo), input = $('input', echo), big = $('.read b', echo), small = $('.read > span', echo);
-    const say = () => { const d = +input.value; big.textContent = d < 100 ? `${Math.round(d)} cm` : `${(d / 100).toFixed(2)} m`; const ms = (2 * d / 100 / 343 * 1000).toFixed(1); small.textContent = ko() ? `소리가 갔다 오는 데 ${ms}ms` : `${ms} ms there and back`; };
+    const say = () => { const d = +input.value; big.textContent = d < 100 ? `${Math.round(d)} cm` : `${(d / 100).toFixed(2)} m`; const ms = (2 * d / 100 / 343 * 1000).toFixed(1); small.querySelectorAll('i').forEach(i => { i.textContent = ms; }); };
     // 앱(SonarProbe/Field.metal)과 같은 색: 가까우면 주황, 장미, 보라를 지나 멀면 파랑
     const HEAT = [[255, 133, 51], [255, 77, 117], [148, 102, 255], [61, 153, 255]], heat = p => { const x = Math.min(2.999, Math.max(0, p * 3)), i = Math.floor(x), f = x - i; return HEAT[i].map((v, k) => Math.round(v + (HEAT[i + 1][k] - v) * f)).join(', '); };
     input.addEventListener('input', say); new MutationObserver(say).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] }); say(); show(echo, input, 120, 46, 3600, say);

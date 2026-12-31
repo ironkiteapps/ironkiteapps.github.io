@@ -35,6 +35,11 @@
 .range input:active { cursor: grabbing; }
 .note { margin: 18px auto 0; text-align: center; font-size: 15px; color: var(--dim); max-width: 44em; }
 
+/* 글과 화면이 나란한 칸 */
+.duo { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(28px, 6vw, 90px); } .duo > div:first-child { max-width: 520px; } .duo p { margin-top: 18px; color: var(--dim); }
+.duo .phone { justify-self: center; } .credit { display: block; margin-top: 10px; } .credit a { color: inherit; text-decoration: underline; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
 .trip { grid-template-columns: repeat(3, 1fr); margin-top: 44px; }
 .trip .card { padding: 14px 14px 34px; } .trip .card h3, .trip .card p { padding: 0 18px; }
 .trip .card h3 { margin-top: 24px; font-size: 23px; } .trip .card p { margin-top: 10px; }

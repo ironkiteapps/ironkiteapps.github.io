@@ -16,7 +16,16 @@
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 96px; }
 body { font: 17px/1.62 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", "Malgun Gothic", sans-serif; color: var(--text); background: var(--bg); word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; overflow-x: clip; }
-html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
+html[data-lang="ko"] [data-e], html:not([data-lang="ko"]) [lang="ko"] { display: none !important; }
+html:is([data-lang="ko"], [data-lang="en"]) .moved { display: none !important; }
+/* 미국 번호를 다른 언어로 읽는 사람에게 단추로 보이지 않는다. 글에는 그 지역의 긴급 전화로 걸라고 적혀 있다 */
+html:not([data-lang="ko"], [data-lang="en"]) .calls { display: none; }
+html.wait body { opacity: 0; }
+/* 한국어만 낱말째 줄을 바꾼다. 라틴, 그리스, 키릴 글자가 아니면 글자 사이를 좁히지 않는다 */
+html:not([data-lang="ko"]) body { word-break: normal; line-break: strict; }
+html:is([data-lang="ar"], [data-lang="bn"], [data-lang="gu"], [data-lang="he"], [data-lang="hi"], [data-lang="ja"], [data-lang="kn"], [data-lang="ml"], [data-lang="mr"], [data-lang="or"], [data-lang="pa"], [data-lang="ta"], [data-lang="te"], [data-lang="th"], [data-lang="ur"], [data-lang^="zh"]) :is(h1, h2, h3) { letter-spacing: 0; line-height: 1.3; }
+html[data-lang="ur"] :is(h1, h2, h3, p, li, summary) { line-height: 1.9; }
+[dir="rtl"] .back svg:first-child { transform: scaleX(-1); } [dir="rtl"] .day .line, [dir="rtl"] .scrub, [dir="rtl"] .trio { direction: ltr; }
 h1, h2, h3 { font-weight: 700; line-height: 1.16; letter-spacing: -.028em; text-wrap: balance; }
 p { text-wrap: pretty; }
 a { color: inherit; text-decoration: none; }
@@ -27,15 +36,17 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 /* 위쪽 유리 막대 */
 .bar { position: sticky; top: 12px; z-index: 20; width: min(1080px, 100% - 24px); margin: 12px auto 0; height: 56px; padding: 0 8px 0 20px; display: flex; align-items: center; gap: 6px; border-radius: 28px; background: var(--glass); -webkit-backdrop-filter: blur(24px) saturate(1.7); backdrop-filter: blur(24px) saturate(1.7); box-shadow: inset 0 0 0 1px var(--edge), 0 8px 30px rgba(20, 10, 30, .07); }
-.bar .logo { margin-right: auto; display: flex; align-items: center; height: 44px; }
+.bar .logo { margin-inline-end: auto; display: flex; align-items: center; height: 44px; }
 .bar a.nav, .bar .lang { height: 40px; padding: 0 14px; border-radius: 20px; display: inline-flex; align-items: center; font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .2s; }
 .bar a.nav { color: var(--dim); }
+.bar a.nav[hidden] { display: none; }
 .bar .back { height: 40px; margin: 0 8px 0 -12px; padding: 0 13px 0 11px; border-radius: 20px; display: inline-flex; align-items: center; gap: 7px; flex: none; color: var(--text); background: color-mix(in srgb, var(--text) 7%, transparent); transition: transform .16s cubic-bezier(.23, 1, .32, 1), background .2s; -webkit-tap-highlight-color: transparent; }
 .bar .back svg:first-child { width: 9px; height: 15px; } .bar .back svg:last-child { width: 19px; height: 22px; }
 .bar .back:active { transform: scale(.95); background: color-mix(in srgb, var(--text) 14%, transparent); }
 @media (hover: hover) { .bar .back:hover { background: color-mix(in srgb, var(--text) 11%, transparent); } }
 .bar a.nav[aria-current] { color: var(--text); font-weight: 600; }
-.bar .lang i { font-style: normal; } .bar .lang .short { display: none; }
+.bar .lang { position: relative; gap: 7px; cursor: pointer; } .bar .lang svg { width: 18px; height: 18px; flex: none; }
+.bar .lang select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; cursor: pointer; } .bar .lang:has(select:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
 .bar .lang { background: color-mix(in srgb, var(--text) 7%, transparent); }
 @media (hover: hover) { .bar a.nav:hover, .bar .lang:hover { background: color-mix(in srgb, var(--text) 11%, transparent); } }
 
@@ -205,7 +216,7 @@ a.app:active .ic { transform: scale(.95); transition-duration: .1s; }
 /* 좁은 휴대폰: 돌아가기는 화살표만, 언어는 두 글자로 */
 @media (max-width: 480px) {
   .bar .back { width: 40px; padding: 0; justify-content: center; } .bar .back svg:last-child { display: none; } .bar .back svg:first-child { width: 11px; height: 18px; margin-right: 2px; }
-  .bar .lang .full { display: none; } .bar .lang .short { display: inline; } .bar a.nav { padding: 0 7px; }
+  .bar .lang .full { display: none; } .bar a.nav { padding: 0 7px; }
 }
 @media (max-width: 400px) { .bar { padding-right: 6px; } .bar a:nth-of-type(5) { display: none; /* Den의 안전. 맨 아래와 지원 페이지에도 있다 */ } .bar .logo svg { width: 66px; } }
 @media (max-width: 370px) { .app:nth-child(even) { margin-left: 0; } .app { gap: 18px; } .app .ic { width: 80px; height: 80px; } .app h2 { font-size: 30px; } }
@@ -220,3 +231,6 @@ a.app:active .ic { transform: scale(.95); transition-duration: .1s; }
   body.home { --dim: #d6d6da; --edge: #8e8e93; }
 }
 @media (prefers-contrast: more) and (prefers-color-scheme: dark) { :root { --dim: #d6d6d6; --edge: #8e8e93; --track: #6a6a6e; } }
+
+/* 옮긴 언어는 줄 길이가 제각각이라, 좁은 화면에서는 정해 둔 줄바꿈 대신 고르게 나눈다(뺀 자리의 빈칸은 site.js가 넣는다) */
+@media (max-width: 700px) { html.free h1 br, html.free h2 br { display: none; } html.free h1, html.free h2 { text-wrap: balance; } }

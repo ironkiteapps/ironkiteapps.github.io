@@ -5,16 +5,50 @@
 
   // ── 언어 ──
   const saved = () => { try { return localStorage.getItem('lang'); } catch { return null; } };
-  const hash = location.hash.slice(1);
-  let lang = ['ko', 'en'].includes(hash) ? hash : saved() || (navigator.language.startsWith('ko') ? 'ko' : 'en');
-  const onLang = [];
-  const setLang = l => {
-    lang = l; root.dataset.lang = l; root.lang = l;
-    document.title = document.body.dataset[l];
-    $$('[data-alt-ko]').forEach(e => { e.alt = e.dataset['alt' + (l === 'ko' ? 'Ko' : 'En')]; });
-    onLang.forEach(f => f());
+  // 한국어와 영어는 페이지 안에 있고, 나머지는 영어 칸에 data-words의 글을 채운다(langs.py)
+  const pick = $('.lang select'), known = [...pick.options].map(o => o.value);
+  const match = tag => {
+    if (known.includes(tag)) return tag;
+    const [a, ...rest] = tag.split('-'), base = { no: 'nb', nn: 'nb', iw: 'he', in: 'id', fil: 'en' }[a.toLowerCase()] || a.toLowerCase();
+    if (base === 'zh') return rest.some(r => /^(hant|tw|hk|mo)$/i.test(r)) ? 'zh-Hant' : 'zh-Hans';
+    if (base === 'pt') return rest.length && !/^br$/i.test(rest[0]) ? 'pt-PT' : 'pt-BR';
+    return known.includes(base) ? base : null;
   };
-  $('.lang')?.addEventListener('click', () => { const l = lang === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('lang', l); } catch {} setLang(l); });
+  const asked = new URLSearchParams(location.search).get('lang') || location.hash.slice(1);
+  let lang = (known.includes(asked) && asked) || match(saved() || '') || (navigator.languages || [navigator.language]).map(match).find(Boolean) || 'en';
+  const onLang = [], slots = $$('[data-e]'), units = $$('[data-w]'), alts = $$('[data-wa]'), labels = $$('[data-wl]'), body = document.body;
+  units.forEach(e => { e.en = e.innerHTML; }); alts.forEach(e => { e.en = [e.alt, e.src, e.srcset]; });
+  let words, pics = {};
+  const load = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  // 좁은 화면에서 이름이 긴 언어: 위쪽 막대에 다 못 들어가는 링크는 뺀다(맨 아래에도 똑같이 있다)
+  const bar = $('.bar'), navs = $$('.bar a.nav'), over = () => bar.scrollWidth > bar.clientWidth + 1;
+  const fit = () => {
+    navs.forEach(a => { a.hidden = false; });
+    for (const a of [...navs].reverse()) if (over()) a.hidden = true;
+  };
+  addEventListener('resize', fit);
+  const setLang = async l => {
+    lang = l;
+    const other = l !== 'ko' && l !== 'en';
+    if (other && !words) { root.classList.add('wait'); words = await Promise.race([load(body.dataset.words), new Promise(r => setTimeout(r, 4000, null))]) || undefined; root.classList.remove('wait'); if (lang !== l) return; }
+    const w = other && words?.[l] || {};
+    slots.forEach(e => { e.lang = other ? l : 'en'; });
+    const free = other && !['ja', 'zh-Hans', 'zh-Hant', 'th'].includes(l); root.classList.toggle('free', free);
+    units.forEach(e => { const to = (w[e.dataset.w] ?? e.en).replaceAll('<br>', free ? '<br> ' : '<br>'); if (e.innerHTML !== to) e.innerHTML = to; });
+    alts.forEach(e => { e.alt = w[e.dataset.wa] ?? e.en[0]; });
+    labels.forEach(e => e.setAttribute('aria-label', l === 'ko' ? e.dataset.ko : w[e.dataset.wl] ?? e.dataset.en));
+    root.dataset.lang = l; root.lang = l; root.dir = ['ar', 'he', 'ur'].includes(l) ? 'rtl' : 'ltr';
+    document.title = l === 'ko' ? body.dataset.ko : w[body.dataset.wt] ? new DOMParser().parseFromString(w[body.dataset.wt], 'text/html').body.textContent : body.dataset.en;
+    pick.value = l; $('.lang .full').textContent = pick.selectedOptions[0].textContent;
+    onLang.forEach(f => f());
+    fit();
+    // 화면 그림도 그 언어로. 없으면 영어 화면
+    const from = body.dataset.pics, has = alts.length && (body.dataset.has || '').split(' ').includes(l);
+    if (has && !pics[l]) pics[l] = await load(`${from}${l}.json`);
+    if (lang !== l) return;
+    alts.forEach(e => { const p = has && pics[l]?.[e.dataset.pic]; if (p) { e.srcset = ''; e.src = p; } else if (e.src !== e.en[1]) { e.src = e.en[1]; e.srcset = e.en[2]; } });
+  };
+  pick.addEventListener('change', () => { try { localStorage.setItem('lang', pick.value); } catch {} setLang(pick.value); });
 
   // ── 처리방침 차례: 읽는 곳 표시 ──
   const links = $$('.toc a');
@@ -31,22 +65,18 @@
   // ── 친구들의 하루 ──
   const day = $('.day');
   if (day) {
-    const T = {
-      sleep: ['자는 중', 'Asleep', '일어나면 답해요', 'answers after waking up'],
-      free: ['한가해요', 'Free', '먼저 연락할지도 몰라요', 'might text you first'],
-      busy: ['', '', '늦게 읽어요', 'reads it late'],
-      normal: ['', '', '틈틈이 답해요', 'answers in between'],
-    };
+    const T = { sleep: ['Asleep', 'answers after waking up'], free: ['Not busy', 'might text you first'], busy: ['', 'reads it late'], normal: ['', 'answers in between'] };
+    const say = en => $(lang === 'ko' ? '[lang=ko]' : '[data-e]', $$('[data-say]', day).find(e => e.dataset.say === en)).textContent;
     const input = $('input', day), clock = $('.clock', day), rows = $$('.row', day);
     const draw = () => {
-      const m = +input.value % 1440, k = lang === 'ko' ? 0 : 1, h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'), h12 = h % 12 || 12;
-      const time = k ? `${h12}:${mm} ${h < 12 ? 'AM' : 'PM'}` : `${h < 12 ? '오전' : '오후'} ${h12}:${mm}`;
+      const m = +input.value % 1440;
+      const time = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang, { hour: 'numeric', minute: '2-digit' }).format(new Date(2026, 0, 1, 0, m));
       clock.textContent = time; input.setAttribute('aria-valuetext', time);
       rows.forEach(r => {
         const s = JSON.parse(r.dataset.day).find(x => m >= x[0] && m < x[1]), t = T[s[2]];
         $('u', r).style.left = (input.value / 14.4) + '%';
         $('.st', r).style.setProperty('--c', `var(--${s[2] === 'sleep' ? 'dim' : s[2]})`);
-        $('.st b2', r).textContent = `${s[3 + k] || t[k]} · ${t[2 + k]}`;
+        $('.st b2', r).textContent = `${say(s[3] || t[0])} · ${say(t[1])}`;
       });
     };
     const d = new Date(), now = d.getHours() * 60 + d.getMinutes();
