@@ -235,6 +235,7 @@ a.app:active { transform: scale(.98); background: #28282d; transition-duration: 
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: .25; transform: translateY(70px) scale(.95); } }
   .app, .vault, .duo > div, .price .card { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 62%; }
+  .back :is(.app, .vault, .duo > div, .price .card) { animation: none; }
 } }
 
 /* 움직임은 한 번만: 첫 화면에서 양옆 폰이 가운데 폰 뒤에서 펼쳐진다 */

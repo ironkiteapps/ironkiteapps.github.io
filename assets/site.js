@@ -128,5 +128,13 @@
     raf = requestAnimationFrame(loop);
   }
 
+  // 뒤로 가기로 돌아오면 Safari가 기억해 둔 화면을 그대로 꺼내는데, 그때 스크롤에 맞춘 움직임(rise)이 화면에서만 어긋난다
+  // (카드가 어둡고 작은 채로 처진다. 계산값은 정상). 움직임을 지웠다 다시 걸어 새로 잇는다
+  addEventListener('pageshow', e => {
+    if (!e.persisted) return;
+    root.classList.add('back'); $$('.app, .vault, .duo > div, .price .card').forEach(a => getComputedStyle(a).transform);
+    requestAnimationFrame(() => root.classList.remove('back'));
+  });
+
   setLang(lang);
 })();
