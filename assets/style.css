@@ -198,9 +198,9 @@ body.home { color-scheme: dark; --bg: #0b0b0c; --text: #f4f4f5; --dim: #9c9ca3; 
 .app img.ic { box-shadow: 0 0 0 1px rgba(255, 255, 255, .12); }
 .app h2 { font-size: clamp(30px, 4.6vw, 52px); letter-spacing: -.028em; }
 .app p { margin-top: 6px; font-size: clamp(16px, 1.9vw, 20px); line-height: 1.42; color: var(--dim); }
-.go { display: inline-flex; align-items: center; gap: 9px; margin-top: clamp(14px, 1.9vw, 20px); padding: 9px 20px; min-height: 42px; border-radius: 21px; font-size: clamp(15px, 1.6vw, 17px); font-weight: 600; line-height: 1.25; color: #0b0b0c; background: #f4f4f5; transition: background .2s; } .go svg { width: 8px; height: 14px; flex: none; transition: transform .3s cubic-bezier(.2, 1.1, .4, 1); }
-[dir="rtl"] .go svg { scale: -1 1; }
-@media (hover: hover) { a.app:hover { background: #232327; } a.app:hover .ic { transform: scale(1.03); } a.app:hover .go { background: #fff; } a.app:hover .go svg { transform: translateX(3px); } }
+.go { display: inline-block; margin-inline-start: .3em; vertical-align: .04em; color: #85858d; transition: transform .3s cubic-bezier(.2, 1.1, .4, 1), color .2s; }
+[dir="rtl"] .go { scale: -1 1; }
+@media (hover: hover) { a.app:hover { background: #232327; } a.app:hover .ic { transform: scale(1.03); } a.app:hover .go { color: #fff; transform: translateX(.08em); } }
 
 /* 누르는 느낌: 손이 닿는 순간 바로 줄어든다 */
 a, button, summary { touch-action: manipulation; }
