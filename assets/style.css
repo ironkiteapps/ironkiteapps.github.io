@@ -235,6 +235,13 @@ a.app:active { transform: scale(.98); background: #28282d; transition-duration: 
 @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
   @keyframes rise { from { opacity: .25; transform: translateY(70px) scale(.95); } }
   .app, .vault, .duo > div, .price .card { animation: rise linear backwards; animation-timeline: view(); animation-range: entry 0% entry 62%; }
+  /* 큰 화면에서는 위의 길이로 하면 화면 맨 아래에서 다 끝나 버려 안 보인다. 가운데에 온 판이 커지고, 지나가면 물러난다.
+     transform은 누를 때 줄어드는 데 쓰므로 scale과 translate로 움직인다 */
+  @keyframes focus { 0% { opacity: .12; translate: 0 60px; scale: .84; } 44%, 56% { opacity: 1; translate: 0 0; scale: 1; } 100% { opacity: .12; translate: 0 -40px; scale: .86; } }
+  @media (min-width: 701px) {
+    .app { animation-name: focus; animation-fill-mode: both; animation-range: cover 0% cover 100%; }
+    .vault, .duo > div, .price .card { animation-range: entry 0% cover 32%; }
+  }
   .back :is(.app, .vault, .duo > div, .price .card) { animation: none; }
 } }
 
