@@ -111,11 +111,11 @@
       const o = tail.getBoundingClientRect(), m = tip.getScreenCTM();
       const at = [[m.e - o.left, m.f - o.top]], slim = innerWidth <= 900;
       const n = [];
-      $$('.app .ic').forEach(i => { const r = i.getBoundingClientRect(), c = r.left + r.width / 2 - o.left; n.push([c, r.top - o.top + 2, c, r.bottom - o.top - 2]); });
+      $$('.app').forEach(a => { const r = $('.ic', a).getBoundingClientRect(), b = a.getBoundingClientRect(), c = r.left + r.width / 2 - o.left; n.push([c, b.top - o.top + 2, c, b.bottom - o.top - 2]); });
       let p = `M${at[0]}`, [ax, ay] = at[0];
       n.forEach(([tx, ty, bx, by], i) => {
         const w = Math.sin(s * 1.1 + i * 1.7) * 26, h = ty - ay;
-        p += slim && !i ? `C${ax - 34 + w * .3} ${ay + h * .16} ${tx - w * .4} ${ty - h * .72} ${tx} ${ty}M${bx} ${by}` : `C${ax - (i ? 0 : 20) + w} ${ay + h * (i ? .5 : .62)} ${tx - w} ${ty - h * .45} ${tx} ${ty}M${bx} ${by}`; ax = bx; ay = by;
+        p += slim && !i ? `C${ax - 34 + w * .3} ${ay + h * .16} ${tx - w * .4} ${ty - h * .72} ${tx} ${ty}M${bx} ${by}` : `C${ax - (i ? 0 : 20) + w} ${ay + h * (i ? .5 : .86)} ${tx - w} ${ty - h * (i ? .45 : .2)} ${tx} ${ty}M${bx} ${by}`; ax = bx; ay = by;
       });
       const w = Math.sin(s * 1.3 + 4) * 22;
       p += `c${w} 50 ${-w - 26} 84 ${w * .6 + 8} 150`;
