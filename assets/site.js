@@ -14,8 +14,8 @@
     if (base === 'pt') return rest.length && !/^br$/i.test(rest[0]) ? 'pt-PT' : 'pt-BR';
     return known.includes(base) ? base : null;
   };
-  const asked = new URLSearchParams(location.search).get('lang') || location.hash.slice(1);
-  let lang = (known.includes(asked) && asked) || match(saved() || '') || (navigator.languages || [navigator.language]).map(match).find(Boolean) || 'en';
+  const at = location.hash.slice(1), asked = new URLSearchParams(location.search).get('lang') || (known.includes(at) ? at : '');
+  let lang = match(asked) || match(saved() || '') || (navigator.languages || [navigator.language]).map(match).find(Boolean) || 'en';
   const onLang = [], slots = $$('[data-e]'), units = $$('[data-w]'), alts = $$('[data-wa]'), labels = $$('[data-wl]'), body = document.body;
   units.forEach(e => { e.en = e.innerHTML; }); alts.forEach(e => { e.en = [e.alt, e.src, e.srcset]; });
   let words, pics = {};
